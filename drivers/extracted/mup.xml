@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<MUPDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns="http://schemas.dell.com/openmanage/cm/2/0/mupdefinition.xsd">
+  <packageinformation>
+    <installertype>mupinstaller</installertype>
+    <mupspecificationversion>3.1.0</mupspecificationversion>
+    <name>Dell ControlVault</name>
+    <packagegrouping>dch_package</packagegrouping>
+    <packagingtype>dch_inf_package</packagingtype>
+    <releasetype>DRVR</releasetype>
+    <subsystem>Security</subsystem>
+    <version>5.15.19.20</version>
+    <AppliesTo>
+      <DeviceInformation>Dell ControlVault</DeviceInformation>
+    </AppliesTo>
+    <supportedoperatingsystems>
+      <osidentifier name="Windows10" architecture="x64" />
+    </supportedoperatingsystems>
+    <content dchSupport="true" baseOSBuildNumber="16299">
+      <DeviceGroup supportedOSBuildNumber="16299">
+        <Device componentID="21505">
+          <Generic>BCMNFCUSB\BCMNFC_CV3_PROVIDER</Generic>
+          <Image type="DRVR" inftype="base" version="5.15.15.3">
+            <file>16299\Drivers\cv\bcmnfcser.inf</file>
+            <supportedoperatingsystems>
+              <osidentifier name="Windows10.0" architecture="x64" buildNumber="17763" />
+            </supportedoperatingsystems>
+          </Image>
+        </Device>
+        <Device componentID="21505">
+          <Generic>BCMNFCUSB\BCMNFC_CV3_PROVIDER</Generic>
+          <Image type="DRVR" inftype="base" version="5.15.15.3">
+            <file>16299\Drivers\cv\bcmnfcser.inf</file>
+            <supportedoperatingsystems>
+              <osidentifier name="Windows10.0" architecture="x64" buildNumber="22000" />
+            </supportedoperatingsystems>
+          </Image>
+        </Device>
+        <Device componentID="21505">
+          <Generic>USB\VID_0A5C&amp;PID_5844&amp;MI_02</Generic>
+          <Generic>USB\VID_0A5C&amp;PID_5845&amp;MI_02</Generic>
+          <Generic>USB\VID_0A5C&amp;PID_5842&amp;MI_03</Generic>
+          <Generic>USB\VID_0A5C&amp;PID_5843&amp;MI_03</Generic>
+          <Generic>USB\VID_0A5C&amp;PID_5844&amp;REV_0101&amp;MI_02</Generic>
+          <Generic>USB\VID_0A5C&amp;PID_5845&amp;REV_0101&amp;MI_02</Generic>
+          <Generic>USB\VID_0A5C&amp;PID_5842&amp;REV_0101&amp;MI_03</Generic>
+          <Generic>USB\VID_0A5C&amp;PID_5843&amp;REV_0101&amp;MI_03</Generic>
+          <Image type="DRVR" inftype="base" version="5.15.15.3">
+            <file>16299\Drivers\cv\bcmnfcusb.inf</file>
+            <supportedoperatingsystems>
+              <osidentifier name="Windows10.0" architecture="x64" buildNumber="16299" />
+            </supportedoperatingsystems>
+          </Image>
+        </Device>
+        <Device componentID="21505">
+          <Generic>USB\VID_0A5C&amp;PID_5840</Generic>
+          <Generic>USB\VID_0A5C&amp;PID_5840&amp;REV_0102</Generic>
+          <Generic>USB\VID_0A5C&amp;PID_5841</Generic>
+          <Generic>USB\VID_0A5C&amp;PID_5841&amp;REV_0102</Generic>
+          <Generic>USB\VID_0A5C&amp;PID_5842&amp;REV_0101&amp;MI_00</Generic>
+          <Generic>USB\VID_0A5C&amp;PID_5842&amp;REV_0102</Generic>
+          <Generic>USB\VID_0A5C&amp;PID_5843&amp;REV_0101&amp;MI_00</Generic>
+          <Generic>USB\VID_0A5C&amp;PID_5843&amp;REV_0102</Generic>
+          <Generic>USB\VID_0A5C&amp;PID_5843&amp;REV_0102&amp;MI_00</Generic>
+          <Generic>USB\VID_0A5C&amp;PID_5844&amp;REV_0101&amp;MI_00</Generic>
+          <Generic>USB\VID_0A5C&amp;PID_5845&amp;REV_0101&amp;MI_00</Generic>
+          <Image type="DRVR" inftype="base" version="5.15.19.20">
+            <file>16299\Drivers\cv\cvusbdrv.inf</file>
+            <supportedoperatingsystems>
+              <osidentifier name="Windows10.0" architecture="x64" buildNumber="16299" />
+            </supportedoperatingsystems>
+          </Image>
+        </Device>
+        <Device componentID="21505">
+          <Generic>CVUSBDRV\CV3_WBF_PROVIDER_TOUCH</Generic>
+          <Image type="DRVR" inftype="base" version="5.15.15.8">
+            <file>16299\Drivers\cv\ushwbfdrv.inf</file>
+            <supportedoperatingsystems>
+              <osidentifier name="Windows10.0" architecture="x64" buildNumber="17763" />
+            </supportedoperatingsystems>
+          </Image>
+        </Device>
+        <Device componentID="21505">
+          <Generic>CVUSBDRV\CV3_WBF_PROVIDER_TOUCH</Generic>
+          <Image type="DRVR" inftype="base" version="5.15.15.8">
+            <file>16299\Drivers\cv\ushwbfdrv.inf</file>
+            <supportedoperatingsystems>
+              <osidentifier name="Windows10.0" architecture="x64" buildNumber="22000" />
+            </supportedoperatingsystems>
+          </Image>
+        </Device>
+      </DeviceGroup>
+    </content>
+    <PostInstall>
+      <executablename>ushwaitforfwupgrade.exe</executablename>
+      <requiredparameters>
+        <commandlineparameter>ushwaitforfwupgrade.exe</commandlineparameter>
+      </requiredparameters>
+      <returncodes>
+        <returncodemapping name="SUCCESS">
+          <vendorreturncode>0</vendorreturncode>
+        </returncodemapping>
+        <returncodemapping name="ERROR">
+          <vendorreturncode>1</vendorreturncode>
+        </returncodemapping>
+      </returncodes>
+    </PostInstall>
+  </packageinformation>
+</MUPDefinition>
